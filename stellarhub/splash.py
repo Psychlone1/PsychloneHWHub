@@ -187,9 +187,49 @@ class _Card:
 
         # --- the logo, textured, with the version engraved on the planet
         try:
-            from .tray import make_icon_image
-            logo = make_icon_image(n, tile=False).convert("RGBA")
-            logo = self._texture(logo)
+            from .tray import make_tornado_image
+            logo = make_tornado_image(n).convert("RGBA")
+            self.planet_mask = logo.getchannel("A")
+            # Psychlone orbital ring
+            S = n * 4
+            cx, cy = S * .5, S * .53
+            rx, ry, rw = S * .385, S * .135, S * .064
+
+            ring = Image.new("L", (S, S), 0)
+            ImageDraw.Draw(ring).ellipse(
+                (cx - rx, cy - ry, cx + rx, cy + ry),
+                outline=255,
+                width=round(rw)
+            )
+
+            upper = Image.new("L", (S, S), 0)
+            ImageDraw.Draw(upper).rectangle(
+                (0, 0, S, cy), fill=255
+            )
+
+            ring = ring.rotate(
+                20, resample=Image.BICUBIC, center=(cx, cy)
+            )
+            upper = upper.rotate(
+                20, resample=Image.NEAREST, center=(cx, cy)
+            )
+
+            back = ImageChops.multiply(ring, upper)
+            front = ImageChops.subtract(ring, back)
+
+            scene = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+
+            rear_ring = Image.new("RGBA", (n, n), (104, 158, 214, 0))
+            rear_ring.putalpha(back.resize((n, n), Image.LANCZOS))
+            scene.alpha_composite(rear_ring)
+
+            scene.alpha_composite(logo)
+
+            front_ring = Image.new("RGBA", (n, n), (196, 234, 255, 0))
+            front_ring.putalpha(front.resize((n, n), Image.LANCZOS))
+            scene.alpha_composite(front_ring)
+
+            logo = scene
             shadow = Image.new("RGBA", logo.size, (0, 0, 0, 0))
             shadow.putalpha(logo.getchannel("A").point(lambda v: v * 120 // 255))
             base.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(int(14 * s))), (lx, ly + int(10 * s)))
@@ -199,8 +239,8 @@ class _Card:
             self._drawn_whole = False  # never kept: the next start draws it again
 
         # --- the name, with a real shadow
-        name = _brand_font(int(46 * s))
-        self._shadowed(base, (cx, self.name_y), "StellarHub", name, (243, 246, 252, 255), dy=int(4 * s), blur=int(9 * s),
+        name = _brand_font(int(34 * s))
+        self._shadowed(base, (cx, self.name_y), "PsychloneHWHub", name, (243, 246, 252, 255), dy=int(4 * s), blur=int(9 * s),
                        a=235)
         base.putalpha(ImageChops.multiply(base.getchannel("A"), self.fade))
         return base
@@ -362,8 +402,11 @@ class _Card:
         upper = Image.new("L", (S, S), 0)
         ImageDraw.Draw(upper).rectangle((0, 0, S, cy), fill=255)
         upper = upper.rotate(20, resample=Image.NEAREST, center=(cx, cy))
+        from .tray import make_tornado_image
+
         disc = Image.new("L", (S, S), 0)
-        ImageDraw.Draw(disc).ellipse((cx - pr, cy - pr, cx + pr, cy + pr), fill=255)
+        silhouette = make_tornado_image(n * 4).getchannel("A")
+        disc.paste(silhouette, (m * 4, m * 4))
         hidden = ImageChops.multiply(ImageChops.multiply(ring, upper), disc)     # back half behind the planet
         vis = ImageChops.subtract(ring, hidden).resize((N, N), Image.LANCZOS)
         self._hole = ImageChops.invert(disc).resize((N, N), Image.LANCZOS)

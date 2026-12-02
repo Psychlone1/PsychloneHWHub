@@ -29,6 +29,38 @@ def _layer(s, color, mask):
     im.putalpha(mask)
     return im
 
+def make_tornado_image(size):
+    """Render the original transparent Psychlone tornado."""
+    from pathlib import Path
+
+    path = (
+        Path(__file__).resolve().parent
+        / "ui" / "img" / "psychlone" / "tornado.png"
+    )
+
+    with Image.open(path) as source:
+        logo = source.convert("RGBA")
+        bounds = logo.getchannel("A").getbbox()
+
+        if bounds:
+            logo = logo.crop(bounds)
+
+        logo.thumbnail(
+            (int(size * 0.68), int(size * 0.68)),
+            Image.Resampling.LANCZOS
+        )
+
+        canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+        canvas.alpha_composite(
+            logo,
+            (
+                (size - logo.width) // 2,
+                (size - logo.height) // 2
+            )
+        )
+
+        return canvas
+
 def _psychlone_icon(size):
     """Load and scale the standardized Psychlone application icon."""
     from pathlib import Path
