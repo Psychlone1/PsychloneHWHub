@@ -29,12 +29,23 @@ def _layer(s, color, mask):
     im.putalpha(mask)
     return im
 
+def _psychlone_icon(size):
+    """Load and scale the standardized Psychlone application icon."""
+    from pathlib import Path
 
+    path = Path(__file__).resolve().parent / "ui" / "img" / "psychlone" / "icon.png"
+
+    with Image.open(path) as source:
+        return source.convert("RGBA").resize(
+            (size, size), Image.Resampling.LANCZOS
+        )
 def make_icon_image(size=64, tile=True):
     """The StellarHub icon: a lit coral planet inside an ice-blue ring that passes behind and in front of it,
     with a small moon, on a deep-space navy tile. Small sizes (taskbar, tray) use a simplified, pixel-aligned
     drawing; from 48 px up it gets the shading, the ring's shadow and a few stars.
     tile=False draws only the planet, ring and moon (the installer artwork puts them on its own sky)."""
+    if tile:
+        return _psychlone_icon(size)
     tier = 0 if size <= 20 else 1 if size <= 40 else 2
     k = 16 if size <= 40 else 8 if size <= 128 else max(2, min(4, 2400 // size))  # drawn large, then scaled down
     s = size * k
