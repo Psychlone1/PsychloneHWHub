@@ -687,8 +687,8 @@ def _blit(hwnd, img, alpha, pos):
 # also hides itself the moment it sees another start screen (a new card that could not ask it to hold still: one
 # with fewer rights than it). A start screen that is not handing over is never doubled either: a copy launched while
 # another copy is starting shows none of its own (other_starting(), startup.show_splash) until it really starts.
-CLASS = "StellarHubSplash"
-HANDOFF = "StellarHub handoff v1 "
+CLASS = "PsychloneHWHubSplash"
+HANDOFF = "PsychloneHWHub handoff v1 "
 FADE_IN, FADE_OUT = .22, .28
 WM_FREEZE = 0x8000 + 0x57  # WM_APP + n: "hold still, I am about to replace you"
 FREEZE_MAX = 0.5           # a card asked to hold still that is not replaced by then goes on animating
@@ -826,7 +826,7 @@ def _run(ready):
                      None, None, CLASS, None)  # IDC_APPSTARTING: the arrow with the little wheel
     u32.RegisterClassExW(ctypes.byref(wc))
     # layered + tool window (no taskbar button) + topmost, as start screens are
-    hwnd = u32.CreateWindowExW(0x00080000 | 0x00000080 | 0x00000008, CLASS, "StellarHub", 0x80000000,
+    hwnd = u32.CreateWindowExW(0x00080000 | 0x00000080 | 0x00000008, CLASS, "PsychloneHWHub", 0x80000000,
                                pos[0], pos[1], W, H, None, None, hinst, None)
     _state["hwnd"] = hwnd
     if epoch is None:
@@ -838,7 +838,7 @@ def _run(ready):
     ready.set()
     msg = wt.MSG()
     closing_at = None
-    title = "StellarHub"
+    title = "PsychloneHWHub"
     frozen_at = shown_t = None
     while True:
         while u32.PeekMessageW(ctypes.byref(msg), None, 0, 0, 1):

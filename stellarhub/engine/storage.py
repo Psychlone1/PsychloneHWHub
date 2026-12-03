@@ -32,8 +32,8 @@ REPARSE = 0x400
 # run as administrator (or by an elevated routine) left a file the same user's normal runs could no longer replace,
 # so "Last scan" and Compare stopped moving. The old folder is still read once per target (_snap_file).
 DATA = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local"),
-                    "StellarHub", "storage")
-_LEGACY = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "StellarHub", "storage")
+                    "PsychloneHWHub", "storage")
+_LEGACY = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "PsychloneHWHub", "storage")
 
 # ---------------- types (same keys as the UI) ----------------
 EXT_TYPE = {}
@@ -933,7 +933,7 @@ def _protected(path):
             return tr("It's inside a folder StellarHub never touches.")
         roots = [os.environ.get("SystemRoot", r"C:\Windows"), r"C:\$Recycle.Bin", r"C:\System Volume Information"]
         pd = os.environ.get("ProgramData", r"C:\ProgramData")
-        roots += [os.path.join(pd, "Microsoft"), os.path.join(pd, "StellarHub"),
+        roots += [os.path.join(pd, "Microsoft"), os.path.join(pd, "StellarHub"), os.path.join(pd, "PsychloneHWHub"),
                   str(Path(os.path.abspath(__file__)).parents[2])]
         if getattr(sys, "frozen", False):  # installed: the folder that holds StellarHub.exe
             roots.append(os.path.dirname(sys.executable))

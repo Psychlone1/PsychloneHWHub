@@ -5,7 +5,7 @@ import sys
 from . import config, settings
 
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-VALUE = "StellarHub"
+VALUE = "PsychloneHWHub"
 
 
 def command():

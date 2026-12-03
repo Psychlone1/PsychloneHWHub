@@ -16,10 +16,10 @@ from pathlib import Path
 from . import config, instance, paths, settings
 from .log import phase
 
-ADMIN_TASK = r"StellarHub\Open as administrator"
+ADMIN_TASK = r"PsychloneHWHub\Open as administrator"
 START_HIDDEN = str(Path(paths.local_dir()) / "start-hidden")  # see elevate_on_start
 CHECKS_STAMP = str(Path(paths.local_dir()) / "admin-checks")  # see admin_maintenance
-LEGACY_ADMIN_TASKS = (r"StellarHub\Abrir como administrador",)  # name used by earlier versions
+LEGACY_ADMIN_TASKS = (r"PsychloneHWHub\Abrir como administrador",)  # name used by earlier versions
 
 
 PROGRAM_FILES = ("905E63B6-C1BF-494E-B29C-65B732D3D21A", "6D809377-6AF0-444B-8957-A3773F02200E",  # ProgramFiles, X64

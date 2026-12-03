@@ -83,7 +83,7 @@ def _portable_data_dir():
     except OSError:
         import hashlib
         tag = hashlib.sha1(os.path.normcase(program_dir()).encode("utf-8")).hexdigest()[:8]
-        d = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "StellarHub", "Portable-" + tag)
+        d = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "PsychloneHWHub", "Portable-" + tag)
     _portable_data = d
     return d
 
@@ -92,7 +92,7 @@ def data_dir():
     """Settings, logs, history: %APPDATA%\\StellarHub, or <program>\\Data in the portable version."""
     if PORTABLE:
         return _portable_data_dir()
-    real = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "StellarHub")
+    real = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "PsychloneHWHub")
     if os.environ.get("STELLARHUB_ISOLATED") == "1":
         return _isolated_data_dir(real)
     return real
@@ -118,7 +118,7 @@ def local_dir():
     """Machine-local cache (the interface's browser profile): %LOCALAPPDATA%\\StellarHub, or <program>\\Data\\Local."""
     if PORTABLE:
         return os.path.join(data_dir(), "Local")
-    return os.path.join(os.environ.get("LOCALAPPDATA") or data_dir(), "StellarHub")
+    return os.path.join(os.environ.get("LOCALAPPDATA") or data_dir(), "PsychloneHWHub")
 
 
 def settings_file():

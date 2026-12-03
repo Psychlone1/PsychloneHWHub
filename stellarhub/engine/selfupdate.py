@@ -62,7 +62,7 @@ EXPORTS = {"check", "mode", "start", "state", "cancel", "after_update", "finish"
 
 REPO = "estebanarosemena/StellarHub"
 API = f"https://api.github.com/repos/{REPO}/releases/latest"
-TASK = r"StellarHub\Update"
+TASK = r"PsychloneHWHub\Update"
 # Public keys (hex, 32 bytes) whose signature makes a release acceptable. The owner's key comes from
 # `python tools/release_sign.py keygen`. To rotate: add the new key HERE, release it signed with the old one, and
 # only later drop the old key.

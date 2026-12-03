@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import paths
 
-APP_ID = "StellarHub.App"
+APP_ID = "PsychloneHWHub.App"
 BG = "#060A14"
 BG_LIGHT = "#F3F6FB"  # light mode's --void (3.0.0)
 FROZEN = bool(getattr(sys, "frozen", False))  # running as the installed StellarHub.exe

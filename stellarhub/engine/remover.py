@@ -82,30 +82,8 @@ def _progress(job, **extra):
 
 # ------------------------------------------------------------ startup and settings
 def _migrate():
-    """Once only: what MiniRevo had saved (quarantine, history, traces, caches) moves to StellarHub."""
-    global _migrated
-    if _migrated:
-        return
-    _migrated = True
-    old = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "MiniRevo")
-    new = paths.DATA_DIR
-    mark = os.path.join(new, ".migrado")
-    if not os.path.isdir(old) or os.path.exists(mark) or os.path.normcase(old) == os.path.normcase(new):
-        return
-    try:
-        os.makedirs(new, exist_ok=True)
-        for name in ("quarantine", "monitor", "cache"):
-            src, dst = os.path.join(old, name), os.path.join(new, name)
-            if os.path.isdir(src) and not os.path.exists(dst):
-                shutil.copytree(src, dst)
-        for name in ("history.jsonl", "settings.json"):
-            src, dst = os.path.join(old, name), os.path.join(new, name)
-            if os.path.isfile(src) and not os.path.exists(dst):
-                shutil.copy2(src, dst)
-        with open(mark, "w", encoding="utf-8") as fh:
-            fh.write(time.strftime("%Y-%m-%d %H:%M:%S"))
-    except OSError as e:
-        print("remover: migration incomplete:", e)
+    """PsychloneHWHub does not import legacy MiniRevo data."""
+    return
 
 
 def init():

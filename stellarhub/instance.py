@@ -25,11 +25,11 @@ def session_id(pid=None):
 
 # single instance: a second copy asks the first one to show itself, then exits. One port per Windows session, so
 # a second user signed in on the same PC (fast user switching, Remote Desktop) gets their own StellarHub
-SINGLE_PORT = 47830 + session_id() % 70
+SINGLE_PORT = 48130 + session_id() % 70
 # STELLARHUB_LOCK_ID: isolated test copies that must see each other (the single-instance tests) share this id
 LOCK_ID = os.environ.get("STELLARHUB_LOCK_ID") or str(os.getpid())
 if config.ISOLATED:
-    SINGLE_PORT = 47900 + sum(map(ord, LOCK_ID)) % 90
+    SINGLE_PORT = 48200 + sum(map(ord, LOCK_ID)) % 90
 
 
 def _port_file():
@@ -149,7 +149,7 @@ def wait_for_previous(seconds=10):
 
 
 _MUTEX = None  # held for the whole life of the process
-_MUTEX_NAME = r"Local\StellarHub.SingleInstance"
+_MUTEX_NAME = r"Local\PsychloneHWHub.SingleInstance"
 
 
 def mutex_name():

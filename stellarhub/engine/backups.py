@@ -36,7 +36,7 @@ from .ps import NO_WINDOW, run
 EXPORTS = {"is_admin", "open_path", "reason_text"}
 JOBS = {"status", "own_backups", "create_point", "protect", "delete_point", "delete_own"}
 
-DATA = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "StellarHub")
+DATA = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "PsychloneHWHub")
 OPT_DIR = os.path.join(DATA, "optimizer")
 # Per-user Super Optimizer copies (HKCU registry fixes, network settings) are in the user's profile.
 USER_OPT_DIR = USER_DATA
@@ -529,7 +529,7 @@ try { $l = Get-ComputerRestorePoint -ErrorAction Stop | Sort-Object SequenceNumb
 def create_restore_point(description, kind="MODIFY_SETTINGS", progress=None):
     """Creates a restore point now, even if one was made in the last 24 hours. See the module docstring."""
     say = progress or (lambda *a: None)
-    desc = re.sub(r"\s+", " ", str(description or "")).strip()[:120] or "StellarHub"
+    desc = re.sub(r"\s+", " ", str(description or "")).strip()[:120] or "PsychloneHWHub"
     kind = kind if kind in KINDS else "MODIFY_SETTINGS"
     say(.05, tr("Checking System Protection"))
     stop = _precheck()

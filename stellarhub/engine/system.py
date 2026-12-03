@@ -85,7 +85,7 @@ $av = @(Get-CimInstance -Namespace root\SecurityCenter2 AntiVirusProduct -ErrorA
     return r
 
 CACHE_VERSION = 7  # bump when labels or fields change, so an old cache is not shown (7: monitors[].inst)
-_CACHE = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "StellarHub", "pcinfo.json")
+_CACHE = os.path.join(os.environ.get("ProgramData", r"C:\ProgramData"), "PsychloneHWHub", "pcinfo.json")
 _lock = threading.Lock()
 _mem = None
 
